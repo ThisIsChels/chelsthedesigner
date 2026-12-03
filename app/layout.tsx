@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
+import { CLOUDFLARE_ANALYTICS } from "@/lib/links";
 import "./globals.css";
 
 const clash = localFont({
@@ -27,7 +29,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${clash.variable} ${tampool.variable} antialiased`}>
       <body>
         {children}
-        {/* DEV ONLY: red outline on placeholders. Remove before launch. */}
+        {process.env.NODE_ENV === "production" && (
+          <Script
+            src={CLOUDFLARE_ANALYTICS.src}
+            data-cf-beacon={JSON.stringify({ token: CLOUDFLARE_ANALYTICS.token })}
+            strategy="afterInteractive"
+          />
+        )}
       </body>
     </html>
   );
